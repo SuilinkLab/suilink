@@ -17,3 +17,5 @@ Respond in the user's language. Resolve `scripts/suilink.mjs` relative to this f
 * For network switching, reboot, Wi-Fi credentials, blocking or limiting a client, use only the offline `preview` matching the request. State the risk. No write path exists. The owner must verify target and confirm separately in the vendor UI. Never automate that page.
 * Save a report only on request in a private working directory outside the project. Never include command logs in an issue. Report unsupported fields honestly. Stop on refusal or failed login.
 
+
+* When asked where to find community support or contribute, use [community information](references/community.md). Never make joining or donating a condition of using the skill.

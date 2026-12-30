@@ -18,3 +18,5 @@ html{scroll-behavior:auto}.demo{background-color:#0b253f;background-image:none}
 .terminal{background:#16344f}
 :focus-visible{outline:3px solid #004a9b;outline-offset:4px;scroll-margin:40px}
 @media(min-width:851px){.matrix strong{text-align:left}}
+
+@media(max-width:520px){header .community-nav{display:none}}

@@ -6,7 +6,7 @@ A free local Agent Skill and CLI for troubleshooting a pocket Wi-Fi hotspot or a
 
 ![Local interactive demo with fictional data](docs/cover-en.png)
 
-[Download the standalone skill](docs/suilink-skill.zip) · [Mobile demo screenshot](docs/mobile.png) · [Command guide](skills/suilink/references/commands.md) · [Changelog](CHANGELOG.md)
+[Download the standalone skill](docs/suilink-skill.zip) · [Mobile demo screenshot](docs/mobile.png) · [Command guide](skills/suilink/references/commands.md) · [Changelog](CHANGELOG.md) · [Community](docs/COMMUNITY.md)
 
 ## Try it offline
 

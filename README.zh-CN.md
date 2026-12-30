@@ -6,7 +6,7 @@
 
 ![本地演示截图，数据全部虚构](docs/cover.png)
 
-[下载独立技能包](docs/suilink-skill.zip) · [手机布局截图（模拟）](docs/mobile.png) · [命令与配置](skills/suilink/references/commands.md) · [更新记录](CHANGELOG.md)
+[下载独立技能包](docs/suilink-skill.zip) · [手机布局截图（模拟）](docs/mobile.png) · [命令与配置](skills/suilink/references/commands.md) · [更新记录](CHANGELOG.md) · [用户交流群](docs/COMMUNITY.md#中文)
 
 ## 先试一次
 
