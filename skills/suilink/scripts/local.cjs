@@ -6,12 +6,12 @@ function privateV4(ip) {
 function source(ip,via,interfaces=os.networkInterfaces()){
   if(!privateV4(ip))throw Error();
   const i=v=>v.split('.').reduce((a,x)=>(a<<8)+Number(x),0)>>>0;
+  if(Object.values(interfaces).some(entries=>entries?.some(a=>a.address===ip)))throw Error();
   const matches=[];
   for(const [name,entries] of Object.entries(interfaces)){
     if(via&&via!==name) continue;
     for(const a of entries||[]){
       if(a.internal||!privateV4(a.address)||!net.isIPv4(a.netmask))continue;
-      if(ip===a.address)throw Error();
       const mask=i(a.netmask),host=i(ip)&~mask;
       if(mask&&host!==0&&host!==~mask&&(i(a.address)&mask)===(i(ip)&mask))matches.push(a.address);
     }

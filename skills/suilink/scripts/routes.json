@@ -8,7 +8,9 @@
     "boardWrt": "ubus",
     "wanWrt": "ubus",
     "usageWrt": "ubus",
-    "logoutWrt": "ubus"
+    "logoutWrt": "ubus",
+    "infoWrt": "ubus",
+    "stationsWrt": "ubus"
   },
   "spec": {
     "boardWrt": [
@@ -26,6 +28,14 @@
     "logoutWrt": [
       "session",
       "destroy"
+    ],
+    "infoWrt": [
+      "iwinfo",
+      "info"
+    ],
+    "stationsWrt": [
+      "iwinfo",
+      "assoclist"
     ]
   }
 }

@@ -2,7 +2,7 @@
 
 # 随联 Suilink
 
-免费、本地运行的 Wi-Fi 诊断 Skill 和命令行工具。适合想弄清随身 Wi-Fi 为什么慢、有哪些设备在线、切换网络会有什么影响的人。支持部分家用路由器。当前版本 **1.0.0-rc.1**，采用 MIT 许可。
+免费、本地运行的 Wi-Fi 诊断 Skill 和命令行工具。适合想弄清随身 Wi-Fi 为什么慢、有哪些设备在线、切换网络会有什么影响的人。支持部分家用路由器。当前版本 **1.0.0-rc.2**，采用 MIT 许可。
 
 ![本地演示截图，数据全部虚构](docs/cover.png)
 
@@ -15,20 +15,32 @@
 ```sh
 node skills/suilink/scripts/suilink.mjs diagnose --demo
 node skills/suilink/scripts/suilink.mjs devices --demo
+node skills/suilink/scripts/suilink.mjs traffic --demo --samples 3
+node skills/suilink/scripts/suilink.mjs devices --demo --profile wrt
+node skills/suilink/scripts/suilink.mjs capabilities
+node skills/suilink/scripts/suilink.mjs preview speedtest
 node skills/suilink/scripts/suilink.mjs preview switch
 ```
 
 | 你可以问 | 随联怎么做 |
 | --- | --- |
 | Wi-Fi 满格为什么还慢？ | 分开看本地管理页响应、热点的蜂窝信号和当前实际流量。演示中蜂窝信号只有一格，建议先把热点放到窗边复测。 |
-| 谁在用我的网络？ | F265 返回设备清单，区分 USB 与 Wi-Fi。默认只列编号、连接方式和时长。真实名称仅限本人终端选看，不能据此确认使用者身份。 |
+| 连接了多少台设备？ | F265 返回设备清单，区分 USB 与 Wi-Fi。默认只列编号、连接方式和时长。设备数不能推断人数。清单与状态可能不同步，不要相加。 |
+| 哪台设备占用流量最多？ | F265 只能看到接口总流量。OpenWrt 单台设备速率目前仅做过模拟验证，无法凭总流量推算。 |
 | 能帮我切换网络吗？ | 先说明掉线和漫游风险。所有配置动作都只支持离线预览，实际操作须本人在原厂后台核实和确认。 |
 
-## 安装与卸载
+## 安装、更新与卸载
 
-完整项目在根目录运行 `node install.mjs`，再执行 `node install.mjs check`。重启 Codex 或开启新会话，输入「$suilink 用离线示例讲讲 Wi-Fi 为什么慢」。安装器仅复制技能文件至个人技能目录 `~/.agents/skills/suilink`，不覆盖已有版本。使用同一份项目执行 `node install.mjs uninstall` 卸载。文件有变动时会停止，请先保留自己的改动。
+下列安装命令在完整项目根目录运行。独立 ZIP 只包含技能目录。
 
-仅下载独立技能包时，把解压出来的 `suilink` 文件夹放进 `~/.agents/skills`。可在该文件夹里直接运行 `node scripts/suilink.mjs --help`。手动卸载只移除这个文件夹。报告由本人另行删除。
+| 操作 | 命令与结果 |
+| --- | --- |
+| 首次安装 | `node install.mjs` 将技能复制到 `~/.agents/skills/suilink`，不覆盖已有目录。 |
+| 从 rc.1 更新 | `node install.mjs update` 只接受未改动的两种官方 rc.1 文件集。先把旧目录移到 `~/.agents/suilink-backups/`，再写入新版。检测到个人改动会停止。 |
+| 检查 | `node install.mjs check` 逐项核对安装目录与当前项目。 |
+| 卸载 | `node install.mjs uninstall` 只卸载一致的版本，保留备份和报告。 |
+
+重启 Codex 或开启新会话，输入「$suilink 用离线示例解释三段流量」。手动安装时，先把旧目录移出技能目录，再将独立 ZIP 解压出的 `suilink` 文件夹放到 `~/.agents/skills`。进入该文件夹，运行 `node scripts/suilink.mjs --version` 应显示 `Suilink 1.0.0-rc.2`。手动卸载时仅移除这个文件夹。如需回退，先移开当前副本，再把备份放回原位置。
 
 ## 连接自有设备
 
@@ -46,19 +58,21 @@ node skills/suilink/scripts/suilink.mjs identify --gateway "$GATEWAY" --authoriz
 node skills/suilink/scripts/suilink.mjs diagnose --gateway "$GATEWAY" --authorized --profile f265
 ```
 
+如需连续观察，把上条命令中的 `diagnose` 换成 `traffic --samples 3`。离线演示三段平均下行 360000 B/s、上行 31000 B/s，均为虚构值。指定 OpenWrt 无线接入点和生成报告的步骤见[命令指南](skills/suilink/references/commands.md)。
+
 ## 兼容矩阵
 
 | 设备 | 证据等级 | 可用范围 |
 | --- | --- | --- |
-| MiFi-F265 | 实机验证 | 一台设备的正常登录、信号、电量、运营商、运行时间、清单、网关响应、流量速率及报告。 |
+| MiFi-F265 | 实机验证 | rc.2 安装后在一台设备上验证了识别、登录、管理页响应、Wi-Fi 设备数、清单及三段流量。无单台设备速率。 |
 | 中兴 ZTE、华为 HiLink | 模拟验证 | 部分固件公开的状态和流量字段，受限接口不读取。 |
-| OpenWrt / LuCI | 模拟验证 | 可信 HTTPS、ubus 和相应权限下的 WAN、运行时间、流量。 |
-| Tozed ZLT、小米、TP-Link | 仅识别 | Tozed 读取公开型号是否存在，后两者只按网页特征提示。请在原厂后台进一步核实。 |
+| OpenWrt / LuCI | 模拟验证 | 通过可信 HTTPS 和 ubus 读取 WAN 与运行时间。可选 iwinfo 仅读取一个指定的 Master 模式 AP。终端速率可能含局域网传输。 |
+| Tozed ZLT、小米、TP-Link、ASUS、FRITZ!Box | 仅识别 | Tozed 读取公开型号是否存在，其余四种只按网页特征提示。请在原厂后台进一步核实。 |
 | 其他固件、直接写配置 | 不支持 | 无自动试密、扫描、重启、限速或拉黑操作。 |
 
 ## 常见问题与隐私
 
-**能测宽带上限吗？** 速率来自相隔约两秒的路由器计数器，包含其他终端的活动。空闲时读到零不能证明断网。延迟取三次本地 HTTP 管理请求的响应中位数，包含路由器处理时间，无法单独证明外网可用。
+**能测宽带上限吗？** `traffic` 和兼容命令 `speed` 读取路由器接口总流量，每段约 2.1 秒，可观察 1 至 5 段。`preview speedtest` 只离线说明测速的流量消耗和隐私风险，不执行外网测速。空闲时读到零不能证明断网。延迟取三次本地 HTTP 管理请求的响应中位数，包含路由器处理时间，无法单独证明外网可用。
 
 **会把信息发出去吗？** CLI 只连接指定的同网段私有地址，不跟随重定向，不上传遥测，不保存凭据。F265 使用原厂 HTTP Digest，务必只在可信网络上使用。命令行输出交给外部代理时，内容可能进入代理上下文。真实查询请在本人终端完成，切勿把凭据、设备名或原始响应发进聊天。
 

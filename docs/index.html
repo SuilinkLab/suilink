@@ -5,27 +5,27 @@
 </head><body>
 <header class="nav wrap"><a href="#home" class="brand"><img alt="" src="icon.svg">Suilink</a><a href="#support" data-en="Compatibility">兼容设备</a><a href="#get" data-en="Download">下载</a><a class="community-nav" href="community.html" data-en="Community">交流群</a><button type="button" id="lang">English</button></header>
 <main id="home">
-<section class="hero wrap" id="cover"><div class="intro"><div class="cap" data-en="AGENT SKILL   /   1.0 RC 1">随联　 /　 AGENT SKILL 1.0 RC 1</div>
+<section class="hero wrap" id="cover"><div class="intro"><div class="cap" data-en="AGENT SKILL   /   1.0 RC 2">随联　 /　 AGENT SKILL 1.0 RC 2</div>
 <h1 data-en="Why is my Wi-Fi slow?">Wi-Fi 变慢了，<br>问题出在哪？</h1>
 <p data-en="Check the router, the cellular signal and the devices sharing your connection. One local command explains what to try next.">检查路由器响应、蜂窝信号和连接设备。用一条本地命令，找出下一步该查哪里。</p>
 <a class="primary" href="#get" data-en="Get the skill  ↓">下载随联 Skill　↓</a>
 <div class="sub" data-en="Free · MIT · Node.js 20+ · No cloud account">免费 · MIT · Node.js 20+ · 无需云端账号</div></div>
 <div class="demo"><div class="demotop"><span class="dot"></span><b data-en="Offline simulation">离线模拟</b><span>MiFi-F265</span></div>
-<div class="tabs"><button data-view="0" data-en="Slow Wi-Fi">网络慢</button><button data-view="1" data-en="Clients">谁在用</button><button data-view="2" data-en="Switch">切换网络</button></div>
+<div class="tabs"><button data-view="0" data-en="Slow Wi-Fi">网络慢</button><button data-view="1" data-en="Clients">设备数</button><button data-view="3" data-en="Traffic">流量</button><button data-view="2" data-en="Switch">切换网络</button></div>
 <div id="result" aria-live="polite"></div>
 <div class="terminal"><code id="command"></code><button id="copy" data-en="Copy">复制</button></div></div></section>
 <section class="wrap" id="support"><div class="cap">01　 /　 <span data-en="COMPATIBILITY">兼容范围</span></div><h2 data-en="What can my router share?">我的路由器能读到什么？</h2>
 <div class="matrix"><div><b>MiFi-F265</b><strong data-en="Live tested">实机验证</strong><span data-en="Status, clients and interface rates on one firmware.">一台自有设备的状态、连接清单和流量速率。</span></div>
 <div><b>ZTE · Huawei HiLink</b><strong data-en="Simulated">模拟验证</strong><span data-en="Public signals and counters where available.">仅限固件公开的信号和流量计数。</span></div>
-<div><b>OpenWrt / LuCI</b><strong data-en="Simulated">模拟验证</strong><span data-en="WAN, uptime and counters with trusted HTTPS and ubus.">需可信 HTTPS 和 ubus 授权，读取 WAN、运行时间及流量。</span></div>
-<div><b>Tozed · Xiaomi · TP-Link</b><strong data-en="Recognition only">仅识别</strong><span data-en="Model presence or title hints. Confirm in the vendor UI.">仅判断型号字段或页面标题，需在原厂后台核实。</span></div>
+<div><b>OpenWrt / LuCI</b><strong data-en="Simulated">模拟验证</strong><span data-en="WAN and one optional AP with trusted HTTPS, ubus and iwinfo.">可信 HTTPS 和 ubus 读取 WAN。可选 iwinfo 查看指定 AP。</span></div>
+<div><b>Tozed · Xiaomi · TP-Link · ASUS · FRITZ!Box</b><strong data-en="Recognition only">仅识别</strong><span data-en="Model presence or title hints. Confirm in the vendor UI.">仅判断型号字段或页面标题，需在原厂后台核实。</span></div>
 <div><b data-en="Other firmware">其他固件</b><strong data-en="Unsupported">未支持</strong><span data-en="No speculative logins or changes.">不试密码，不猜测接口，不写配置。</span></div></div></section>
 <section class="wrap" id="get"><div class="cap">02　 /　 <span data-en="QUICK START">快速开始</span></div><h2 data-en="Try it without a router.">没有路由器也能试。</h2>
 <p data-en="Unzip the skill, enter the suilink folder and run the offline example. For Codex, place the folder in ~/.agents/skills and restart the client.">下载解压，进入 suilink 文件夹运行下方命令。使用 Codex 时，把该文件夹放到 ~/.agents/skills，重启客户端即可。</p>
 <pre>node scripts/suilink.mjs diagnose --demo</pre>
 <a class="primary" download href="suilink-skill.zip" data-en="Download skill ZIP  ↓">下载技能包 ZIP　↓</a><a id="guide" href="../README.zh-CN.md" data-en="Read the full guide ↗">完整使用说明 ↗</a></section>
 <section class="wrap faq"><div class="cap">03　 /　 FAQ</div><h2 data-en="Before you connect">连接前，先了解这三件事</h2>
-<details><summary data-en="Is this a broadband speed test?">测的是宽带上限吗？</summary><p data-en="No. The CLI reads changes in interface counters over about two seconds. The local HTTP test includes router processing time.">这里测的是约两秒内接口实际传输的速率。管理页响应还包含路由器处理请求所用的时间。</p></details>
+<details><summary data-en="Is this a broadband speed test?">测的是宽带上限吗？</summary><p data-en="No. The CLI reads aggregate traffic over 1–5 intervals. No external test runs. The local HTTP test includes router processing time.">仅采样 1 至 5 段接口总流量，不启动外网测速。管理页响应还包含路由器处理请求所用的时间。</p></details>
 <details><summary data-en="Who can see my password?">管理密码会保存吗？</summary><p data-en="Only enter it in your own terminal. The CLI never saves credentials. The demo stores only your language preference. Never share reports publicly.">只在本人本机终端输入。命令行工具不保存密码，演示页仅保存语言偏好。请勿公开本地报告。</p></details>
 <details><summary data-en="Can it change my settings?">会改动我的路由器吗？</summary><p data-en="Changes are offline risk previews only. Confirm any change yourself in the vendor UI. Remove the skill folder to uninstall the manual installation.">设置类操作只做离线风险预览。实际变更需本人在原厂后台另行确认。手动安装时移除相应技能文件夹即可卸载。</p></details>
 <a class="primary" href="#home" data-en="Try another example ↑">再试一个示例　↑</a></section></main>

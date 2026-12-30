@@ -9,6 +9,8 @@ function suggestFamily(page) {
     ['huawei',/HiLink|HUAWEI|华为/i.test(t)],
     ['wrt',/OpenWrt|LuCI/i.test(t)||/cgi-bin\/luci\b/i.test(h)],
     ['mi',/小米路由|MiWiFi|Xiaomi/i.test(t)],
+    ['asus',/ASUS(?:WRT| Router| Wireless Router)|华硕路由/i.test(t)],
+    ['fritz',/FRITZ!Box/i.test(t)],
     ['tplink',/TP[- ]?LINK|普联/i.test(t)]
   ].filter(p=>p[1]);
   return hits.length===1?hits[0][0]:null;
@@ -26,9 +28,16 @@ function explainLink(x={},en=false){
     add('没有新读数。请先确认已连到自己的 Wi‑Fi，检查管理地址和本地网络权限，再重试。','No fresh sample. Check the selected Wi-Fi, gateway and local network permission. Retry.');
     return why;
   }
+  if(x.recognitionOnly){
+    add('仅能判断设备系列。请在原厂后台核对状态，无法据此判断掉线原因。','Family hint only. Check status in the vendor console before diagnosing a dropout.');
+    return why;
+  }
+  if(x.clients!=null&&x.listed?.wifi!=null&&x.clients!==x.listed.wifi)
+    add('Wi-Fi 计数和清单来自不同读数。请刷新核对，不要相加。','The Wi-Fi count and list differ. Refresh and compare them separately.');
   if(x.connected===false)add('路由器报告外网断开。先检查 WAN 线缆或 SIM 服务状态，再核对原厂后台。','Router reports WAN down. Check the WAN cable or SIM service, then the vendor page.');
-  if(x.bars!=null&&x.bars<=1)add('蜂窝信号只有 '+x.bars+' 格。把设备移到窗边再比较，手机上的 Wi‑Fi 格数反映的是另一段连接。','Cell signal is at '+x.bars+' bars. Move the hotspot near a window and compare. Phone Wi-Fi bars measure a different link.');
-  if(x.failed>0)add('部分网关请求没有成功。靠近路由器重试，管理页响应慢也可能影响读数。','Some gateway requests failed. Move closer and retry. A busy management page can affect the reading.');
+  if(x.bars!=null&&x.bars<=1)add('蜂窝信号只有 '+x.bars+' 格。把设备移到窗边再比较，手机上的 Wi‑Fi 格数反映的是另一段连接。','Cell signal is at '+x.bars+(x.bars===1?' bar':' bars')+'. Move the hotspot near a window and compare. Phone Wi-Fi bars measure a different link.');
+  if(x.failed===3)add('三次管理页请求均未取得有效响应。路由器接口仍可能可用，请核对管理页协议。','All three management page checks failed. The router API may still work. Check the management protocol.');
+  else if(x.failed>0)add('部分网关请求没有成功。靠近路由器重试，管理页响应慢也可能影响读数。','Some gateway requests failed. Move closer and retry. A busy management page can affect the reading.');
   if(x.ms>=250)add('本地管理页响应偏慢。靠近路由器复测，同时暂停大流量任务作比较。','Local management response is slow. Move closer and compare with large transfers paused.');
   if(x.clients>=5)add('有 '+x.clients+' 台设备共享网络。查看连接清单，暂停大下载再比较，数量本身不能证明拥堵。',x.clients+' devices share this connection. Pause large downloads and compare. Count alone does not prove congestion.');
   if(x.battery!=null&&x.battery<=15&&!x.charging)add('电量仅剩 '+x.battery+'%，建议接电，避免低电量关机。','Battery is at '+x.battery+'%. Connect power to avoid a shutdown.');
