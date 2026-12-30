@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="sl-base" x1="0" y1="0" x2=".87" y2="1"><stop stop-color="#102746"/><stop offset="1" stop-color="#071327"/></linearGradient>
+  <radialGradient id="sl-light" cx="0.14" cy="0" r=".97"><stop stop-color="#07577B"/><stop offset="1" stop-color="#12396C" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sl-wave" x1=".18" y1="1" x2=".84" y2=".15"><stop stop-color="#368AFF"/><stop offset=".55" stop-color="#3CACFF"/><stop offset="1" stop-color="#4AF2D5"/></linearGradient>
+ </defs>
+ <path fill="url(#sl-base)" d="M0 0h256v256H0z"/><path fill="url(#sl-light)" d="M0 0h256v256H0z"/>
+ <g fill="none" stroke-linecap="round" stroke-width="20">
+  <path stroke="url(#sl-wave)" d="M43 94C72 66 112 55 148 62C171 66 194 76 213 94"/>
+  <path transform="translate(256 0) scale(-1 1)" stroke="#F0FCFF" d="M72 124C90 108 109 101 130 101C146 101 157 107 157 117C157 126 147 131 128 135C109 139 99 144 99 153C99 163 110 169 126 169C147 169 166 162 184 146"/>
+ </g>
+ <circle cx="128" cy="205" r="12" fill="#50DDDB"/>
+</svg>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "随联 · Suilink"
+  short_description: "Check Wi-Fi health and explain dropouts locally"
+  default_prompt: "Use $suilink to explain why my Wi-Fi might be slow using the offline demo first."
+
