@@ -1,0 +1,93 @@
+name: "设备兼容 / Device compatibility"
+description: "报告型号和验证范围；不提交任何真实网络记录。"
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助随联支持更多路由器！本表公开可见。只填写公开销售型号、公开固件版本和测试结果类别。
+        Thanks for helping Suilink support more routers. This issue is public. Only provide public model and firmware family plus outcome categories.
+        **不要填写** 密码、IP、MAC、SSID、IMEI、ICCID、SN、Cookie、Token、账号、真实日志、照片、设备名称或客户资料。
+        **Never include** credentials, addresses, network/client names, identifiers, screenshots, raw logs or customer details.
+  - type: input
+    id: model
+    attributes:
+      label: "品牌与公开型号 / Public brand and model"
+      description: "例如 TP-Link 某系列；不要填设备序列号。Example: manufacturer and advertised model only."
+      placeholder: "Brand + advertised model"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: "公开固件系列（可选） / Public firmware family (optional)"
+      description: "只填公开版本或系列，勿填设备专属构建号；不清楚可留空。"
+  - type: dropdown
+    id: device
+    attributes:
+      label: "设备类别 / Device type"
+      options:
+        - "随身 Wi-Fi / Pocket hotspot"
+        - "家用路由器 / Home router"
+        - "无线接入点 / Access point"
+        - "其他或未知 / Other or unknown"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: "证据等级 / Evidence"
+      options:
+        - "仅希望增加支持 / Request only"
+        - "仅本地识别到设备 / Recognition only"
+        - "离线虚构样例 / Synthetic example"
+        - "本人授权设备实测 / Authorized live device"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "运行环境 / Platform"
+      options:
+        - "macOS"
+        - "Windows"
+        - "Linux"
+        - "其他或未知 / Other or unknown"
+  - type: dropdown
+    id: version
+    attributes:
+      label: "随联版本 / Suilink version"
+      options:
+        - "1.0.0-rc.2"
+        - "1.0.0-rc.1"
+        - "其他或未安装 / Other or not installed"
+  - type: checkboxes
+    id: verified
+    attributes:
+      label: "该设备已成功验证哪些只读能力？ / Read-only capabilities that worked"
+      description: "只选你实际检查成功的功能；没有验证就不选。Do not claim success for simulated or untested hardware."
+      options:
+        - label: "识别 / Identify"
+        - label: "状态与信号 / Status and signal"
+        - label: "连接设备数 / Client count"
+        - label: "连续总流量 / Aggregate traffic samples"
+        - label: "单接入点设备速率 / Single-AP station rates"
+  - type: dropdown
+    id: result
+    attributes:
+      label: "整体结果 / Overall outcome"
+      options:
+        - "未尝试 / Not tried"
+        - "识别成功，其他未核验 / Identified only"
+        - "部分可读 / Partial read"
+        - "上述所选功能可读 / Selected capabilities worked"
+        - "不支持或失败 / Unsupported or failed"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "确认 / Confirmation"
+      options:
+        - label: "我只检查自己所有或获准管理的设备；没有上传真实网络数据、凭据、标识或图片。I tested only my own or authorized equipment (if applicable) and included no private data."
+          required: true

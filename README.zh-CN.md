@@ -80,4 +80,4 @@ node skills/suilink/scripts/suilink.mjs diagnose --gateway "$GATEWAY" --authoriz
 
 ## 参与开发
 
-[贡献与隐私检查](CONTRIBUTING.md) · [来源与第三方许可](NOTICE.md) · [MIT](LICENSE)。请勿提交真实设备转储或截图。此项目与设备厂商没有隶属关系。
+[设备兼容与问题反馈](docs/FEEDBACK-GUIDE.md) · [贡献与隐私检查](CONTRIBUTING.md) · [来源与第三方许可](NOTICE.md) · [MIT](LICENSE)。请勿提交真实设备转储或截图。此项目与设备厂商没有隶属关系。

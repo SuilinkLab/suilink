@@ -80,4 +80,4 @@ For a trend use `traffic --samples 3` in place of `diagnose`. In the offline exa
 
 ## Development
 
-[Contributing and privacy](CONTRIBUTING.md) · [References and notices](NOTICE.md) · [MIT](LICENSE). Do not submit real device dumps or screenshots. Independent project, unaffiliated with router vendors.
+[Device compatibility and feedback](docs/FEEDBACK-GUIDE.md) · [Contributing and privacy](CONTRIBUTING.md) · [References and notices](NOTICE.md) · [MIT](LICENSE). Do not submit real device dumps or screenshots. Independent project, unaffiliated with router vendors.
